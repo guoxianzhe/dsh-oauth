@@ -10,6 +10,9 @@ The fix is verified against a local Desktop fixture as `v0.1.0-alpha.2`.
 `v0.1.0-alpha.3` additionally preserves bounded JSON-RPC authorization guidance
 with trusted-origin links; raw HTTP errors and unrelated exception data stay hidden.
 See [verification](https://github.com/guoxianzhe/dsh-oauth/blob/main/VALIDATION.md).
+Candidate `v0.1.0-alpha.4` adds DSH `0.2.2-rc.5` compatibility while retaining
+`0.2.1-rc.2`. Install this candidate on the newer host; no compatibility waiver
+is needed for either declared release.
 
 Configure an MCP URL, sign in in your browser, and use the service's tools in DSH.
 No provider passwords or manually copied bearer tokens belong in plugin settings
@@ -17,7 +20,9 @@ or chat. This project is generic: it contains no company deployment configuratio
 
 ## Compatibility
 
-- DSH Desktop's `0.2.1-rc.2` credential, authorization and tool service interfaces.
+- DSH Desktop Harness `0.2.1-rc.2` and `0.2.2-rc.5` credential, authorization and
+  tool service interfaces, with Cordis `4.0.x` and `4.1.x` respectively.
+  Other Harness releases are not declared compatible.
 - Node.js 22.19 or later. Development checks use Node.js 24.
 - Streamable HTTP MCP with OAuth authorization code + PKCE S256, dynamic client
   registration, public native clients and Bearer tokens.
@@ -155,5 +160,11 @@ cover PKCE, state and issuer checks, refresh rotation, persistence, logout,
 credential partitioning and network-origin restrictions. Fixture success is not
 production-service acceptance. Desktop installation and real-service results
 must be recorded separately.
+
+CI also installs the real credential store, tool registry and Cordis runtime
+for each declared Harness release in an isolated directory. It checks plugin
+loading, fixture sign-in, READ, persisted credentials, cold reconnect and logout.
+To run that check locally, set `DSH_TEST_HOST` to such a directory and run
+`node --test test/host-compat.test.js`. It never uses your Desktop profile.
 
 Protocol reference: [MCP authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization).
