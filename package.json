@@ -1,6 +1,6 @@
 {
   "name": "@guoxianzhe/dsh-oauth",
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
   "description": "MCP OAuth client for DeepSeek Harness Desktop",
   "type": "module",
   "main": "src/index.js",
@@ -34,9 +34,9 @@
     "@modelcontextprotocol/client": "2.4.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-credentials": "0.2.1-rc.2",
-    "@deepseek-ai/dsh-tools": "0.2.1-rc.2",
-    "@deepseek-ai/cordis": "~4.0.5"
+    "@deepseek-ai/dsh-credentials": "0.2.1-rc.2 || 0.2.2-rc.5",
+    "@deepseek-ai/dsh-tools": "0.2.1-rc.2 || 0.2.2-rc.5",
+    "@deepseek-ai/cordis": "~4.0.5 || ~4.1.0"
   },
   "license": "MIT",
   "repository": {
@@ -56,7 +56,8 @@
     },
     "compatibility": {
       "dshReleases": {
-        "0.2.1-rc.2": "compatible"
+        "0.2.1-rc.2": "compatible",
+        "0.2.2-rc.5": "compatible"
       }
     }
   },
